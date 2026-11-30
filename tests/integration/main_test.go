@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	goruntime "runtime"
 	"strings"
 	"testing"
 	"time"
@@ -28,24 +27,12 @@ var repoRoot string
 var k8sClient client.Client
 
 func TestMain(m *testing.M) {
-	_, currentFile, _, ok := goruntime.Caller(0)
-	if !ok {
-		fmt.Println("Failed to read repo directory")
+	pwd, err := os.Getwd()
+	if err != nil {
+		fmt.Printf("Failed to read repo directory: %v\n", err)
 		os.Exit(1)
 	}
-	repoRoot = filepath.Clean(filepath.Join(filepath.Dir(currentFile), "../.."))
-
-	var err error
-	var binaryAssetsDir string
-	var downloadBinaryAssets bool
-	if kubebuilderAssets := os.Getenv("KUBEBUILDER_ASSETS"); kubebuilderAssets != "" {
-		binaryAssetsDir = kubebuilderAssets
-		downloadBinaryAssets = false
-	} else {
-		binaryAssetsDir, err = envtest.SetupEnvtestDefaultBinaryAssetsDirectory()
-		requireNoError(err, "Should determine envtest binary cache directory")
-		downloadBinaryAssets = true
-	}
+	repoRoot = filepath.Clean(filepath.Join(pwd, "../.."))
 
 	data, err := os.ReadFile(filepath.Join(repoRoot, "manifests/generated/webhooks.yaml"))
 	requireNoError(err, "Should read webhook config")
@@ -75,8 +62,8 @@ func TestMain(m *testing.M) {
 			MaxTime:          10 * time.Second,
 			PollInterval:     100 * time.Millisecond,
 		},
-		BinaryAssetsDirectory:       binaryAssetsDir,
-		DownloadBinaryAssets:        downloadBinaryAssets,
+		BinaryAssetsDirectory:       filepath.Join(repoRoot, "bin"),
+		DownloadBinaryAssets:        true,
 		DownloadBinaryAssetsVersion: "1.37.0",
 	}
 
