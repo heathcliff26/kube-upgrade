@@ -71,6 +71,9 @@ qemu="qemu-system-$(uname -m)"
     -virtfs "local,path=${shared_dir},mount_tag=shared,security_model=mapped-xattr" \
     -nic user,model=virtio,hostfwd=tcp::2222-:22,hostfwd=tcp::6443-:6443
 
+echo "Pre-building images while cluster starts"
+make REPOSITORY=localhost TAG=ci-cache build
+
 echo "Waiting for cluster to be available"
 for i in {1..10}; do
     echo "Checking if cluster is up: ${i}/10"
