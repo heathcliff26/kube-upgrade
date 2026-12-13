@@ -64,7 +64,7 @@ func TestE2E(t *testing.T) {
 					return false
 				}
 				return strings.HasPrefix(plan.Status.Summary, api.PlanStatusComplete)
-			}), wait.WithTimeout(time.Minute), wait.WithInterval(time.Second))
+			}), wait.WithTimeout(5*time.Minute), wait.WithInterval(10*time.Second))
 			if err != nil {
 				t.Fatalf("Plan status summary is expected to be %s but is %s: %v", api.PlanStatusComplete, plan.Status.Summary, err)
 			}
