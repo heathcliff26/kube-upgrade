@@ -41,11 +41,18 @@ on:
     paths:
       - "go.mod"
       - "go.sum"
-      - "*.go"
-      - "**/*.go"
+      - "**.go"
       - "cmd/**/Containerfile"
   pull_request:
     branches: ["main"]
+    paths:
+      - "go.mod"
+      - "go.sum"
+      - "**.go"
+      - "cmd/**/Containerfile"
+      - "manifests/**"
+      - "**.yaml"
+      - "**.sh"
   merge_group:
     branches: ["main"]
 
