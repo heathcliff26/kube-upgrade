@@ -24,7 +24,7 @@ systemd:
         After=coreos-ignition-firstboot-complete.service
         Type=oneshot
         RemainAfterExit=yes
-        ExecStart=rpm-ostree rebase --reboot ostree-image-signed:docker://ghcr.io/heathcliff26/fcos-k8s:v1.36.7
+        ExecStart=rpm-ostree rebase --reboot ostree-image-signed:docker://ghcr.io/heathcliff26/fcos-k8s:v1.37.4
         [Install]
         WantedBy=multi-user.target
     # Run kubeadm init/join on firstboot

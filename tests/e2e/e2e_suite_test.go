@@ -23,7 +23,7 @@ import (
 	"sigs.k8s.io/e2e-framework/pkg/features"
 )
 
-const targetK8sVersion = "v1.37.3"
+const targetK8sVersion = "v1.38.0"
 
 func TestE2E(t *testing.T) {
 	upgradeFeat := features.New("upgrade cluster").
